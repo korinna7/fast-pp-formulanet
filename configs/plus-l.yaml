@@ -1,0 +1,38 @@
+# Display name for output directories (work/onnx/<name>/, work/<name>/).
+name: plus-L
+# PaddleOCR overlay YAML beside this config.
+overlay: PP-FormulaNet_plus-L_ONNX.yaml
+# Dygraph weights relative to common.paths.OFFICIAL_MODELS.
+weights: PP-FormulaNet_plus-L/pretrained.pdparams
+# Model input image [H, W].
+input_size: [768, 768]
+# Encoder sequence length used for dummy/probe inputs.
+enc_seq: 144
+# Encoder sequence length of the dummy head trace in the single-step backbone export (default 144).
+trace_enc_seq: 576
+# Number of tokens predicted per decoder step.
+parallel: 1
+# Number of greedy decode steps of the export decode check (dygraph vs ONNX Runtime, export/checks.py).
+n_probe: 24
+# End-of-sequence token ID.
+eos_token_id: 2
+# Supported export/conversion parts for this size.
+parts: [backbone, kv]
+# Default parts converted by convert.py when --parts is omitted.
+default_parts: [backbone, kv]
+# OpenVINO IR conversion specs per part (graph filenames and metadata shapes).
+ir:
+  backbone:
+    graphs:
+      - onnx: backbone.onnx
+        ir: backbone
+        example_input:
+          image: [1, 3, 768, 768]
+  kv:
+    graphs:
+      - onnx: head_kv_fixed.onnx
+        ir: head_kv
+        example_input:
+          decoder_input_ids: [1, 1]
+          encoder_outputs: [1, 144, 1024]
+          past_kv: [1, 8, 2, 16, 1, 32]

@@ -1,0 +1,23 @@
+# PP-FormulaNet conversion: its own environment (Python 3.12), see README.md:
+#   uv venv --python 3.12 && uv pip install -r requirements-dev.txt
+# Do not upgrade paddlepaddle / paddle2onnx.
+paddlepaddle==3.1.0
+paddle2onnx==2.1.0
+onnx==1.17.0
+onnxruntime
+openvino==2026.4.1
+nncf==3.3.0
+numpy<2
+ml_dtypes==0.4.1
+setuptools
+# imports of PaddleOCR v3.2.0 (PaddleOCR/): only what the export path loads,
+# not its full requirements.txt. albumentations / albucore pinned: 2.x changed the API.
+pyyaml
+albumentations==2.0.8
+albucore==0.0.24
+tqdm
+requests
+lmdb
+shapely
+scikit-image
+pyclipper

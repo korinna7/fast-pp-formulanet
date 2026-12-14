@@ -1,0 +1,17 @@
+# Python environments and bytecode
+.venv*/
+__pycache__/
+*.py[cod]
+
+# Paddle weights, conversion scratch and output, converted models
+weights/
+work/
+failed/
+out/
+*.pdparams
+*.pdiparams
+*.onnx
+*.bin
+
+# PaddleOCR v3.2.0 checkout (README, Setup)
+PaddleOCR/

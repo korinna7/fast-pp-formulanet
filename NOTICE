@@ -1,0 +1,17 @@
+fast-pp-formulanet
+Copyright 2026 korinna7
+
+Licensed under the Apache License, Version 2.0 (LICENSE).
+
+This repository converts PP-FormulaNet (PaddleOCR, Copyright (c) PaddlePaddle Authors, Apache License 2.0) and
+contains code copied or adapted from these works, each under the Apache License 2.0 unless stated otherwise:
+
+- PaddleOCR (https://github.com/PaddlePaddle/PaddleOCR): the LaTeX OCR metric in eval/latex_bleu.py; the decoder
+  step of the UniMERNet head re-implemented in export/kv_head.py and export/kv_cross_head.py.
+- FahNos/pp_formula_to_onnx (https://github.com/FahNos/pp_formula_to_onnx): the export code in export/fahnos/.
+- PaddleX (https://github.com/PaddlePaddle/PaddleX): the preprocessing and post-processing re-implemented in
+  infer/pre.py and infer/latex.py.
+- UniMERNet (https://github.com/opendatalab/UniMERNet): the LaTeX normalization re-implemented in infer/latex.py.
+- GPT-2 byte-level BPE byte map (OpenAI, MIT License): the byte table in infer/latex.py.
+
+Converted model files are modified versions of PP-FormulaNet; MODIFICATIONS.md lists the changes.

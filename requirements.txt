@@ -1,0 +1,6 @@
+# Running the converted plus-M models (decode.py, evaluate.py), see README.md:
+#   uv venv --python 3.12 && uv pip install -r requirements.txt
+# Pillow 13 matters: the preprocessing matches the C++ of snipocr-formula bit for bit only with it.
+openvino==2026.4.1
+numpy
+pillow==13.*

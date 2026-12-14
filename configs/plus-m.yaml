@@ -1,0 +1,67 @@
+# Display name for output directories (work/onnx/<name>/, work/<name>/).
+name: plus-M
+# PaddleOCR overlay YAML beside this config.
+overlay: PP-FormulaNet_plus-M_ONNX.yaml
+# Dygraph weights relative to common.paths.OFFICIAL_MODELS.
+weights: PP-FormulaNet_plus-M/pretrained.pdparams
+# Model input image [H, W].
+input_size: [384, 384]
+# Encoder sequence length used for dummy/probe inputs.
+enc_seq: 144
+# Number of tokens predicted per decoder step.
+parallel: 1
+# Number of greedy decode steps of the kv export decode check (dygraph vs ONNX Runtime, export/checks.py).
+n_probe: 24
+# Number of greedy decode steps of the crosskv export decode check (dygraph vs ONNX Runtime, export/checks.py).
+n_probe_crosskv: 40
+# End-of-sequence token ID.
+eos_token_id: 2
+# Supported export/conversion parts for this size.
+parts: [backbone, kv, crosskv]
+# Default parts converted by convert.py when --parts is omitted.
+default_parts: [backbone, crosskv]
+# OpenVINO IR conversion specs per part (graph filenames, output names, metadata shapes).
+ir:
+  backbone:
+    graphs:
+      - onnx: backbone.onnx
+        ir: backbone
+        example_input:
+          image: [1, 3, 384, 384]
+  kv:
+    graphs:
+      - onnx: head_kv_fixed.onnx
+        ir: head_kv
+        example_input:
+          decoder_input_ids: [1, 1]
+          encoder_outputs: [1, 144, 2048]
+          past_kv: [1, 6, 2, 16, 1, 32]
+  crosskv:
+    graphs:
+      - onnx: cross_kv.onnx
+        ir: cross_kv
+        output_names: [cross_kv]
+      - onnx: head_step.onnx
+        ir: head_step
+        output_names: [logits, new_kv]
+# INT8 quantization settings used by convert.py --int8.
+int8:
+  head:
+    modes: asym
+    variants: head
+    subdir: head_asym
+    files: [head_step]
+  backbone:
+    variant: ignore
+    preset: performance
+    suffix: ignore_perf
+    files: [backbone]
+    # Calibration / validation / error image ids of the shipped files (relative to configs/).
+    calib_ids: plus-m-calib.json
+# Passes on head_step after IR conversion (head_passes.py: ir/split_kv.py, ir/prune_head.py); the
+# installed head_step is their output. fp16: per-layer KV inputs + greedy argmax in the graph (exact).
+# int8 (--fast): also prunes the output layer to the token ids in `keep` (beside this config; lossy).
+head_passes:
+  fp16: [split_kv, argmax]
+  int8: [split_kv, prune]
+  keep: plus-m-vocab-keep.json

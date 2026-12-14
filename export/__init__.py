@@ -1,0 +1,1 @@
+"""Paddle to ONNX: per-part export logic (parts.py), the KV-cache and cross-attention heads, the export decode checks (checks.py) and the vendored FahNos code (fahnos/). Needs Paddle; export_onnx.py at the root is the CLI."""
